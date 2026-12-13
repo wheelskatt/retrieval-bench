@@ -16,4 +16,4 @@ dependencies = []
 retrieval-bench = "retrieval_bench.harness:main"
 
 [tool.setuptools]
-packages = ["retrieval_bench"]
+packages = ["retrieval_bench", "retrieval_bench.report"]

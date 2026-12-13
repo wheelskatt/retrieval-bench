@@ -47,15 +47,20 @@ Split format, one JSON file:
  "examples": [{"query": "gated cell", "relevant": ["d1"]}]}
 ```
 
-Output is a markdown table, one row per metric:
+Output is a markdown table with a percentile bootstrap interval per metric.
+`--resamples` sets the draw count (default 1000, seeded from `--seed`), and
+`--json-out results/run.json` writes the same numbers as JSON for plotting:
 
 ```
-| metric | value |
-| --- | --- |
-| recall@10 | 0.3250 |
-| mrr@10 | 0.2476 |
-| ndcg@10 | 0.2096 |
+| metric | mean | 95% CI |
+| --- | --- | --- |
+| recall@10 | 0.3250 | [0.2417, 0.4167] |
+| mrr@10 | 0.2476 | [0.1692, 0.3435] |
+| ndcg@10 | 0.2096 | [0.1530, 0.2776] |
 ```
+
+Intervals describe query variance on this split only; they are not a test
+between two encoders.
 
 ### Reference runs
 
@@ -91,6 +96,7 @@ retrieval_bench/
   data.py      split loading, validation, synthetic generator
   metrics.py   recall@k, mrr@k, ndcg@k (graded gains supported)
   harness.py   encoder interface, hashing baseline, CLI
+  report/      bootstrap intervals, markdown and JSON rendering
 ```
 
 ## Limitations
