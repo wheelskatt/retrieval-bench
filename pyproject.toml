@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retrieval-bench"
+version = "0.1.0"
+description = "Reproducible evaluation harness for retrieval models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sofia Rossi" }]
+dependencies = []
+
+[project.scripts]
+retrieval-bench = "retrieval_bench.harness:main"
+
+[tool.setuptools]
+packages = ["retrieval_bench"]
